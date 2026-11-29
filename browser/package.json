@@ -1,0 +1,1 @@
+{"description":"scrcpy with a browser mode: mirror and control an Android phone from a web browser window (scrcpy_browser), while normal scrcpy keeps its desktop window.","engines":{"node":">=18"},"license":"Apache-2.0","name":"scrcpy-browser","scripts":{"start":"node browser/server.js","test":"node test/test-muxer.js && node test/test-server.js"},"version":"1.0.0"}
