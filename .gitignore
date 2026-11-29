@@ -1,0 +1,13 @@
+# Downloaded / generated — never commit these
+upstream/
+scrcpy-win64-v5.0.1/
+scrcpy-win32-v5.0.1/
+scrcpy-winarm64-v5.0.1/
+scrcpy-linux-*/
+scrcpy-macos-*/
+*.zip
+*.tar.gz
+server/scrcpy-server.jar
+browser/test/test.h264
+browser/test/test.mp4
+node_modules/
