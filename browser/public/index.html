@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrcpy-browser — phone screen in your browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>scrcpy-browser</h1>
+  <p class="sub">Your Android phone, in a browser tab. Same scrcpy mirroring &amp; control — no desktop window.</p>
+</header>
+
+<main>
+  <section class="stage">
+    <div id="screenWrap">
+      <video id="screen" autoplay muted playsinline></video>
+      <div id="placeholder">
+        <p id="statusLine">Connecting…</p>
+        <p class="hint">Plug the phone in by USB (USB debugging on), allow the prompt on the phone, then press Start.</p>
+        <button id="startBtn">Start mirroring</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button data-key="back" title="Back">◀ Back</button>
+      <button data-key="home" title="Home">● Home</button>
+      <button data-key="appSwitch" title="Recent apps">▦ Apps</button>
+      <button data-key="power" title="Power / wake">⏻ Power</button>
+      <button data-key="volDown" title="Volume down">− Vol</button>
+      <button data-key="volUp" title="Volume up">+ Vol</button>
+      <button data-key="rotate" title="Rotate device">⟳ Rotate</button>
+      <button data-key="notifications" title="Notifications">☰ Notify</button>
+      <button id="fullscreenBtn" title="Fullscreen">⛶ Fullscreen</button>
+    </div>
+    <div class="type-row">
+      <input id="typeText" type="text" placeholder="Type text to send to the phone…" autocomplete="off">
+      <button id="sendTextBtn">Send text</button>
+    </div>
+  </section>
+
+  <aside class="info">
+    <h2>Status</h2>
+    <dl>
+      <dt>State</dt><dd id="state">idle</dd>
+      <dt>Device</dt><dd id="device">—</dd>
+      <dt>Screen</dt><dd id="size">—</dd>
+      <dt>Frames</dt><dd id="frames">0</dd>
+    </dl>
+    <p class="note">Video only in browser mode v1 — no audio forwarding yet.
+    For audio, use the normal desktop <code>scrcpy</code> command.</p>
+    <p class="note">This page is served on <code>127.0.0.1</code> only. Anyone who can
+    open it on this PC can control your phone.</p>
+    <h2>How it works</h2>
+    <p class="note">The bridge on this PC talks to the phone over ADB, runs the
+    official scrcpy-server on the phone, and turns its H.264 stream into
+    video this browser can play. Your taps and keys go back the same way
+    as scrcpy control messages.</p>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
